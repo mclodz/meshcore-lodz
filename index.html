@@ -164,27 +164,35 @@ a.card{text-decoration:none;display:block;transition:border-color .15s}a.card:ho
 </div></div>
 
 <section class="sec" style="border:0"><div class="wrap">
-<h2>Od czego zacząć</h2>
-<p class="lead">Serwis zbiera w jednym miejscu to, czego potrzeba, by dołączyć do sieci: mapę zasięgu, wybór sprzętu, gotowe ustawienia i wiedzę o radiu LoRa.</p>
-<div class="grid3">
-<a class="card" href="#zasieg"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 14 22 8 34 14 46 8v34l-12 6-12-6-12 6z" fill="#172327" stroke="#5c7880" stroke-width="1.5"/><circle cx="24" cy="26" r="9" fill="#ff5a4e" fill-opacity=".25"/><circle cx="24" cy="26" r="3" fill="#ff5a4e"/><circle cx="36" cy="34" r="3" fill="#f2c14e"/></svg><h3>Zasięg sieci</h3><p>Mapa województwa z węzłami, szacowanym zasięgiem repeaterów i pełnym wykazem.</p><span class="go">Otwórz mapę →</span></a>
-<a class="card" href="#podstawy"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="8" width="24" height="40" rx="4" fill="#172327" stroke="#5ec8e5" stroke-width="1.5"/><rect x="20" y="14" width="16" height="20" rx="2" fill="#5ec8e5" fill-opacity=".25"/><path d="M40 14q6 6 0 12M44 10q10 10 0 20" fill="none" stroke="#93a7ad" stroke-width="1.5"/></svg><h3>Jak zacząć?</h3><p>Pierwsze radio w pięciu krokach, wybór płytki i konfiguracja nadajnika.</p><span class="go">Przewodnik →</span></a>
-<a class="card" href="#kalkulator"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="8" width="36" height="40" rx="5" fill="#172327" stroke="#f2c14e" stroke-width="1.5"/><rect x="15" y="13" width="26" height="9" rx="2" fill="#f2c14e" fill-opacity=".3"/><g fill="#93a7ad"><circle cx="19" cy="30" r="2.4"/><circle cx="28" cy="30" r="2.4"/><circle cx="37" cy="30" r="2.4"/><circle cx="19" cy="39" r="2.4"/><circle cx="28" cy="39" r="2.4"/></g><circle cx="37" cy="39" r="2.4" fill="#ff5a4e"/></svg><h3>Kalkulator SNR i baterii</h3><p>Budżet łącza, czas nadawania i czas pracy repeatera na akumulatorze lub panelu.</p><span class="go">Policz →</span></a>
-</div>
 <style>
-.meet{margin-top:40px;border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(135deg,#111a1d,#0d1517)}
+.meet{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(135deg,#111a1d,#0d1517)}
+.meet+.meet{margin-top:28px}
 .meet h2{margin-bottom:8px}
 .meet .lead{margin-bottom:22px}
-.chan{position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px}
+.chan{position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:block;text-decoration:none}
+a.chan{transition:border-color .15s}a.chan:hover{border-color:#3d5359}
 .chan svg.bg{position:absolute;right:-6px;top:-6px;width:130px;height:110px;opacity:.5;pointer-events:none}
 .chan .nm{font:700 26px "Inter Tight",sans-serif;color:var(--ink);position:relative}
 .chan .rg{display:inline-flex;align-items:center;gap:8px;margin:12px 0;padding:6px 12px;border-radius:8px;background:var(--s2);font-size:14px;color:var(--txt);position:relative}
 .chan .rg code{font:600 15px ui-monospace,monospace;color:var(--acc)}
 .chan p{color:var(--txt);margin:0;position:relative}
+.chan .go{display:inline-block;margin-top:12px;position:relative}
 </style>
 <div class="meet">
+<h2>Od czego zacząć</h2>
+<p class="lead">Serwis zbiera w jednym miejscu to, czego potrzeba, by dołączyć do sieci: mapę zasięgu, wybór sprzętu, gotowe ustawienia i wiedzę o radiu LoRa.</p>
+<div class="grid3">
+<a class="chan" href="#zasieg"><svg class="bg" viewBox="0 0 130 110" aria-hidden="true"><path d="M20 26 46 14 72 26 98 14v62l-26 12-26-12-26 12z" fill="none" stroke="#5c7880" stroke-width="1.2"/><circle cx="52" cy="48" r="16" fill="#ff5a4e" fill-opacity=".15"/><circle cx="52" cy="48" r="4" fill="#ff5a4e"/><circle cx="78" cy="60" r="3" fill="#f2c14e"/><circle cx="36" cy="66" r="3" fill="#ff5a4e"/></svg>
+<div class="nm">Zasięg sieci</div><div class="rg">mapa i <code>wykaz</code></div><p>Mapa województwa z węzłami, szacowanym zasięgiem repeaterów i pełnym wykazem.</p><span class="go">Otwórz mapę →</span></a>
+<a class="chan" href="#podstawy"><svg class="bg" viewBox="0 0 130 110" aria-hidden="true"><rect x="44" y="14" width="34" height="62" rx="6" fill="none" stroke="#5c7880" stroke-width="1.2"/><rect x="50" y="22" width="22" height="30" rx="2" fill="#5ec8e5" fill-opacity=".2"/><circle cx="61" cy="66" r="3" fill="#5ec8e5"/><g fill="none" stroke="#5ec8e5" stroke-width="1"><path d="M86 30q8 10 0 20M94 24q14 16 0 32"/></g></svg>
+<div class="nm">Jak zacząć?</div><div class="rg">pierwsze radio w <code>5 krokach</code></div><p>Wybór płytki, wgranie firmware, aplikacja i konfiguracja nadajnika.</p><span class="go">Przewodnik →</span></a>
+<a class="chan" href="#kalkulator"><svg class="bg" viewBox="0 0 130 110" aria-hidden="true"><rect x="46" y="12" width="48" height="62" rx="8" fill="none" stroke="#5c7880" stroke-width="1.2"/><rect x="53" y="19" width="34" height="12" rx="2" fill="#f2c14e" fill-opacity=".25"/><g fill="#5c7880"><circle cx="58" cy="42" r="3"/><circle cx="70" cy="42" r="3"/><circle cx="82" cy="42" r="3"/><circle cx="58" cy="54" r="3"/><circle cx="70" cy="54" r="3"/><circle cx="58" cy="66" r="3"/><circle cx="70" cy="66" r="3"/></g><circle cx="82" cy="60" r="3" fill="#ff5a4e"/></svg>
+<div class="nm">Kalkulator</div><div class="rg">SNR i <code>bateria</code></div><p>Budżet łącza, czas nadawania i czas pracy repeatera na akumulatorze lub panelu.</p><span class="go">Policz →</span></a>
+</div>
+</div>
+<div class="meet">
 <h2>Gdzie nas spotkasz</h2>
-<p class="lead">Rozmawiamy na trzech kanałach. Aby dołączyć, dodaj w aplikacji MeshCore kanał, wpisując jego nazwę razem ze znakiem #, i ustaw region podany na kafelku.</p>
+<p class="lead">Rozmawiamy na trzech kanałach. Aby dołączyć, dodaj w aplikacji MeshCore kanał, wpisując jego nazwę razem ze znakiem # i ustaw region.</p>
 <div class="grid3">
 <div class="chan"><svg class="bg" viewBox="0 0 130 110" aria-hidden="true"><g fill="none" stroke="#5c7880" stroke-width="1.2"><path d="M10 100V70h14v30M30 100V50h16v50M52 100V62h12v38M70 100V30h6v70M82 100V56h18v44M106 100V74h14v26"/><path d="M73 30V14"/></g><circle cx="73" cy="12" r="3" fill="#ff5a4e"/><g fill="none" stroke="#ff5a4e" stroke-width="1"><path d="M82 8q6 6 0 12M88 3q11 11 0 22"/></g></svg>
 <div class="nm">#lodz</div><div class="rg">region <code>ldz</code></div><p>Kanał miasta Łodzi i najbliższych okolic. Rozmowy lokalne, spotkania i sprawy sieci w mieście.</p></div>
