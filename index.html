@@ -92,7 +92,8 @@ a.card{text-decoration:none;display:block;transition:border-color .15s}a.card:ho
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .code{position:relative;background:#070c0d;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6e3e6;white-space:pre;overflow-x:auto;margin:0 0 18px}
 .code .c{color:#6f878d}
-.cp{float:right;min-height:36px;padding:0 12px;border-radius:8px;background:var(--s2);border:1px solid var(--line);font:13px Inter,sans-serif;margin-left:10px}
+.cp{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:8px;background:var(--s2);border:1px solid var(--line);font:13px Inter,sans-serif}
+.code:has(.cp){padding-top:52px}
 .callout{border:1px solid #4a2a27;background:#1a1112;border-radius:12px;padding:16px 18px;color:var(--txt)}
 .callout b{color:var(--ink)}
 @media(max-width:860px){.grid3,.grid2,.split{grid-template-columns:minmax(0,1fr)}}
@@ -443,7 +444,7 @@ td.nm{font-weight:600}td .k{display:block;color:var(--mut);font:12px ui-monospac
 <div class="prose">
 <h2 style="color:var(--ink)">Repeater: komendy startowe</h2>
 <p>Po wgraniu firmware <strong>Repeater</strong> połącz się przez USB z narzędziem konfiguracyjnym (w przeglądarce) lub terminalem 115200 bodów i wpisz kolejno:</p>
-<div class="code" id="cfg"><button class="cp" type="button" data-copyfrom="cfg">Kopiuj</button><span class="c"># nazwa i pozycja (stopnie dziesiętne)</span>
+<div class="code" id="cfg"><button class="cp" type="button" data-copyfrom="cfg">Kopiuj</button><span class="c"># nazwa i przybliżona pozycja (stopnie dziesiętne)</span>
 set name PL/LD/RPT Twoja-Lokalizacja
 set lat 51.7592
 set lon 19.4560
@@ -457,11 +458,12 @@ set path.hash.mode 1
 password TwojeTajneHaslo
 reboot
 advert</div>
+<p><strong>Pozycja:</strong> współrzędne w przykładzie to centrum Łodzi. Podaj przybliżoną lokalizację swojego urządzenia. Nie musi to być dokładny punkt, w którym stoi repeater: dla lepszego zobrazowania działania sieci wystarczy jego najbliższa okolica, jeśli nie chcesz podawać dokładnych współrzędnych.</p>
 <p>Sprawdzenie: <code>get radio</code> powinno zwrócić <code>869.618,62.5,8,8</code>. Pełna lista komend jest w <a href="https://docs.meshcore.io/cli_commands" target="_blank" rel="noopener">dokumentacji MeshCore</a>.</p>
 </div>
 </div></section>
 <section class="sec alt"><div class="wrap split">
-<svg viewBox="0 0 520 280" role="img" aria-label="Schemat: dwa maszty i strefa Fresnela, którą powinny omijać przeszkody">
+<svg viewBox="0 -4 520 290" role="img" aria-label="Schemat: dwa maszty i strefa Fresnela, którą powinny omijać przeszkody">
 <rect width="520" height="280" fill="#0d171a" rx="12"/>
 <path d="M0 250 Q120 230 200 244 T380 236 T520 246 V280 H0Z" fill="#172327"/>
 <g fill="#1f3338"><path d="M220 244 l18-60 18 60z"/><path d="M250 244 l14-44 14 44z"/><rect x="300" y="200" width="40" height="44"/></g>
@@ -469,7 +471,7 @@ advert</div>
 <ellipse cx="260" cy="80" rx="200" ry="44" fill="#ff5a4e" fill-opacity=".12" stroke="#ff5a4e" stroke-dasharray="5 5"/>
 <path d="M60 70 L460 90" stroke="#ff5a4e" stroke-width="2"/>
 <g fill="#ff5a4e"><circle cx="60" cy="70" r="7"/><circle cx="460" cy="90" r="7"/></g>
-<g font-family="Inter,sans-serif" font-size="13" fill="#c4d2d6"><text x="190" y="30">pierwsza strefa Fresnela</text><text x="300" y="190">przeszkody poniżej strefy</text><text x="70" y="140">maszt A</text><text x="390" y="150">maszt B</text></g>
+<g font-family="Inter,sans-serif" font-size="15" fill="#c4d2d6" text-anchor="middle"><text x="260" y="26">pierwsza strefa Fresnela</text><text x="280" y="176">przeszkody poniżej strefy</text><text x="60" y="272" fill="#93a7ad">maszt A</text><text x="460" y="272" fill="#93a7ad">maszt B</text></g>
 </svg>
 <div class="prose">
 <h2 style="color:var(--ink)">Montaż: wysokość ponad wszystko</h2>
