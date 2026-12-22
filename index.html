@@ -74,6 +74,7 @@ header .wrap{display:flex;align-items:center;gap:20px;height:66px}
 <div class="dd"><button type="button">Baza wiedzy</button><div class="menu">
 <a href="#baza">Wszystkie materiały</a>
 <a href="#teoria">Teoria i normy<small>LoRa, budżet łącza, przepisy</small></a>
+<a href="#anteny">Zysk anteny i dBi<small>Jak wybrać antenę do repeatera</small></a>
 <a href="#poradniki">Poradniki krok po kroku</a>
 <a href="#kalkulator">Kalkulator SNR i baterii</a></div></div>
 <a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a>
@@ -407,6 +408,7 @@ td.nm{font-weight:600}td .k{display:block;color:var(--mut);font:12px ui-monospac
 .dev{display:grid;grid-template-rows:auto 1fr;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .dev .pic{background:#0d171a;border-bottom:1px solid var(--line);display:grid;place-items:center;padding:18px}
 .dev .pic svg{width:100%;max-width:220px;height:120px}
+.dev .pic{height:180px}.dev .pic:has(img:not([hidden])){padding:0;background:#0b1113}.dev .pic img{display:block;width:100%;height:180px;object-fit:cover}
 .dev .bd{padding:20px 22px}.dev h3{font-size:19px;margin-bottom:8px}
 .dev ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:4px;font-size:14px;color:var(--txt)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--s2);color:var(--txt)}
@@ -509,6 +511,7 @@ advert</div>
 </div></section>
 <section class="sec"><div class="wrap grid3">
 <a class="card" href="#teoria"><h3 style="margin-top:0">Teoria i normy</h3><p>Modulacja LoRa, spreading factor i czas nadawania, budżet łącza, strefa Fresnela, limity mocy i czasu nadawania w pasmie 868 MHz.</p><span class="go">Czytaj →</span></a>
+<a class="card" href="#anteny"><h3 style="margin-top:0">Zysk anteny i dBi</h3><p>Co naprawdę oznacza zysk anteny, dlaczego więcej dBi nie zawsze pomaga i jak policzyć ERP.</p><span class="go">Czytaj →</span></a>
 <a class="card" href="#poradniki"><h3 style="margin-top:0">Poradniki krok po kroku</h3><p>Wgranie firmware, pierwszy repeater, zdalne zarządzanie, repeater solarny i sprawdzanie zasięgu w terenie.</p><span class="go">Czytaj →</span></a>
 <a class="card" href="#kalkulator"><h3 style="margin-top:0">Kalkulator SNR i baterii</h3><p>Policz zapas łącza i spodziewany SNR, czas nadawania pakietu oraz czas pracy repeatera na akumulatorze i panelu.</p><span class="go">Otwórz →</span></a>
 <a class="card" href="#podstawy"><h3 style="margin-top:0">Podstawy</h3><p>Pierwsze radio w pięciu krokach.</p><span class="go">Czytaj →</span></a>
@@ -552,6 +555,124 @@ FSPL [dB] = 32,44 + 20·log10(d [km]) + 20·log10(f [MHz])</div>
 <ul><li>moc do <strong>500 mW ERP</strong> (27 dBm ERP, czyli ok. 29,15 dBm EIRP),</li><li>cykl pracy nadajnika do <strong>10%</strong> czasu.</li></ul>
 <p>ERP liczy się z mocy nadajnika, zysku anteny i strat kabla. Moduły SX1262 dają maksymalnie 22 dBm, więc limit przekracza się dopiero przy antenach o dużym zysku.</p>
 <a class="btn ghost" href="#kalkulator">Sprawdź swoją instalację</a></div>
+</div></section>
+</div>
+
+<!-- ================= ANTENY ================= -->
+<style>
+.fig{background:#0d171a;border:1px solid var(--line);border-radius:14px;padding:18px;margin:0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.chain{display:grid;gap:8px}
+.ch2{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:14px}
+.ch2 .b{height:14px;border-radius:7px;background:var(--s2);position:relative}.ch2 .b i{position:absolute;top:0;bottom:0;border-radius:7px}
+.ch2 .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.ch2{grid-template-columns:minmax(0,1fr) 70px}.ch2 .b{grid-column:1/-1;grid-row:2}}
+.gt td,.gt th{font-size:15px}
+</style>
+<div class="view" data-view="anteny">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Baza wiedzy</div><h1>Zysk anteny: co naprawdę oznacza dBi</h1><p class="lead">Antena nie wzmacnia sygnału. Ona tylko decyduje, w którą stronę wysłać energię, którą dostaje z nadajnika. Zrozumienie tej jednej rzeczy pozwala wybrać właściwą antenę do repeatera i nie przepłacić za „najmocniejszą”.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true">
+<path d="M0 200h420" stroke="#24343a"/>
+<path d="M210 200V60" stroke="#93a7ad" stroke-width="4"/>
+<ellipse cx="210" cy="70" rx="60" ry="52" fill="#5ec8e5" fill-opacity=".10" stroke="#5ec8e5" stroke-opacity=".6"/>
+<ellipse cx="210" cy="70" rx="120" ry="26" fill="#f2c14e" fill-opacity=".10" stroke="#f2c14e" stroke-opacity=".6"/>
+<ellipse cx="210" cy="70" rx="190" ry="11" fill="#ff5a4e" fill-opacity=".14" stroke="#ff5a4e"/>
+<g font-family="Inter,sans-serif" font-size="12"><text x="232" y="20" fill="#5ec8e5">2 dBi</text><text x="320" y="48" fill="#f2c14e">5 dBi</text><text x="352" y="92" fill="#ff5a4e">8 dBi</text></g>
+</svg>
+</div></section>
+
+<section class="sec"><div class="wrap split" style="align-items:start">
+<div class="prose">
+<h2 style="color:var(--ink)">Punkt odniesienia: antena izotropowa</h2>
+<p>Skrót <strong>dBi</strong> oznacza decybele względem anteny izotropowej, czyli wyobrażonego punktu, który promieniuje jednakowo we wszystkich kierunkach, jak żarówka zawieszona w powietrzu. Taka antena nie istnieje, ale jest wygodną miarką.</p>
+<p>Gdy producent podaje, że antena ma <strong>5 dBi</strong>, mówi: w swoim najlepszym kierunku ta antena wysyła sygnał o 5 dB silniejszy niż antena izotropowa zasilana tą samą mocą. Ta nadwyżka musi się skądś wziąć, więc w innych kierunkach sygnał jest słabszy.</p>
+<h3>dBi czy dBd?</h3>
+<p>Czasem spotkasz jednostkę <strong>dBd</strong>, czyli zysk względem dipola półfalowego. Dipol sam ma 2,15 dBi, więc:</p>
+<div class="code">dBi = dBd + 2,15</div>
+<p>Antena opisana jako „3 dBd” to w praktyce 5,15 dBi. Zwracaj na to uwagę, porównując oferty: ta sama antena może wyglądać na lepszą tylko dlatego, że podano ją w dBi.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 480 300" role="img" aria-label="Porównanie: antena izotropowa promieniuje sferycznie, antena dookólna o zysku spłaszcza wiązkę w poziomie">
+<g font-family="Inter,sans-serif" font-size="14" fill="#c4d2d6" text-anchor="middle"><text x="120" y="26">izotropowa (0 dBi)</text><text x="360" y="26">dookólna 5 dBi</text></g>
+<circle cx="120" cy="160" r="90" fill="#5ec8e5" fill-opacity=".12" stroke="#5ec8e5"/>
+<circle cx="120" cy="160" r="5" fill="#e6eef0"/>
+<ellipse cx="360" cy="160" rx="110" ry="34" fill="#ff5a4e" fill-opacity=".14" stroke="#ff5a4e"/>
+<path d="M360 110v100" stroke="#93a7ad" stroke-width="4"/>
+<g stroke="#5c7880" stroke-dasharray="3 4"><path d="M120 160H30M360 160h-90"/></g>
+<g font-family="Inter,sans-serif" font-size="13" fill="#93a7ad" text-anchor="middle"><text x="120" y="272">ta sama moc</text><text x="120" y="290">we wszystkie strony</text><text x="360" y="272">więcej w poziomie,</text><text x="360" y="290">mniej w górę i w dół</text></g>
+</svg>
+<figcaption>Przekrój pionowy charakterystyki promieniowania. Całkowita wypromieniowana moc jest w obu przypadkach taka sama: antena przestawia energię, nie dodaje jej.</figcaption>
+</figure>
+</div></section>
+
+<section class="sec alt"><div class="wrap split">
+<figure class="fig">
+<svg viewBox="0 0 520 320" role="img" aria-label="Repeater na maszcie z anteną o wysokim zysku: wąska wiązka przelatuje nad pobliskimi domami">
+<rect width="520" height="320" fill="#0d171a"/>
+<path d="M0 290h520" stroke="#24343a" stroke-width="2"/>
+<g fill="#1b3036"><rect x="150" y="262" width="34" height="28"/><rect x="200" y="256" width="28" height="34"/><rect x="420" y="268" width="40" height="22"/><path d="M150 262l17-12 17 12z"/><path d="M200 256l14-10 14 10z"/></g>
+<path d="M60 290V90" stroke="#93a7ad" stroke-width="4"/>
+<path d="M60 90 L520 70 L520 112 Z" fill="#ff5a4e" fill-opacity=".14" stroke="#ff5a4e" stroke-opacity=".7"/>
+<path d="M60 90 L300 290" stroke="#5ec8e5" stroke-dasharray="5 5"/>
+<circle cx="60" cy="90" r="7" fill="#ff5a4e"/>
+<g font-family="Inter,sans-serif" font-size="14"><text x="250" y="60" fill="#ff5a4e">wąska wiązka anteny 8 dBi</text><text x="318" y="236" fill="#5ec8e5">sąsiedzi pod masztem</text><text x="318" y="254" fill="#5ec8e5">poza główną wiązką</text></g>
+</svg>
+<figcaption>Im większy zysk anteny dookólnej, tym węższa wiązka w pionie. Z wysokiego masztu może ona przelatywać nad urządzeniami stojącymi blisko.</figcaption>
+</figure>
+<div class="prose">
+<h2 style="color:var(--ink)">Więcej dBi to nie zawsze lepiej</h2>
+<p>Antena dookólna o wyższym zysku jest dłuższa i ma bardziej płaską charakterystykę. Zasięg przy samym horyzoncie rośnie, ale wiązka robi się wąska w pionie. Orientacyjnie:</p>
+<table class="gt"><thead><tr><th>Zysk</th><th>Szerokość wiązki w pionie</th><th>Typowe zastosowanie</th></tr></thead><tbody>
+<tr><td>2–3 dBi</td><td>ok. 60–80°</td><td>companion, antena „gumowa”, mieszkanie</td></tr>
+<tr><td>5–6 dBi</td><td>ok. 25–35°</td><td>repeater na dachu w mieście</td></tr>
+<tr><td>8–10 dBi</td><td>ok. 10–15°</td><td>wysoki maszt nad płaskim terenem</td></tr>
+</tbody></table>
+<p class="note">Wartości przybliżone; dokładne podaje karta katalogowa konkretnej anteny.</p>
+<p>Okolice Łodzi są w większości płaskie, więc antena 5–8 dBi na wysokim maszcie dobrze się sprawdza. Na budynku otoczonym wyższą zabudową lub w terenie pagórkowatym często lepiej działa antena o mniejszym zysku, bo obejmuje szerszy kąt.</p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap split" style="align-items:start">
+<div class="prose">
+<h2 style="color:var(--ink)">Ile zasięgu daje każdy decybel</h2>
+<p>W wolnej przestrzeni tłumienie rośnie o 6 dB przy każdym podwojeniu odległości. Odwracając to: <strong>każde 6 dB zapasu podwaja zasięg</strong>, a 3 dB zwiększa go o ok. 40%.</p>
+<p>Zysk anteny działa w obie strony: ta sama antena tak samo poprawia nadawanie i odbiór. Wymiana anteny w repeaterze z 2 na 5 dBi to więc zysk 3 dB w każdym łączu, które ten repeater obsługuje.</p>
+<p>W mieście i lesie przeszkody zjadają dużą część tego zapasu, więc realny przyrost zasięgu jest mniejszy niż w wolnej przestrzeni. Wysokość anteny zwykle daje więcej niż dodatkowe decybele.</p>
+</div>
+<div>
+<h3 style="font-size:20px;margin-bottom:14px">Mnożnik zasięgu w wolnej przestrzeni</h3>
+<div class="bars" id="dbBars"></div>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap split" style="align-items:start">
+<div class="prose">
+<h2 style="color:var(--ink)">Od mocy nadajnika do ERP</h2>
+<p>Dla przepisów liczy się moc wypromieniowana, a nie sama moc nadajnika. Liczymy ją tak:</p>
+<div class="code">EIRP = moc nadajnika + zysk anteny [dBi] − straty kabla
+ERP  = EIRP − 2,15</div>
+<p>W podpaśmie 869,40–869,65 MHz, w którym pracuje nasza sieć, limit wynosi <strong>27 dBm ERP</strong> (500 mW). Przykład obok pokazuje typowy repeater: moduł SX1262 na 22 dBm, antena 5,8 dBi i 2 m kabla.</p>
+<h3>Kabel potrafi zjeść cały zysk</h3>
+<p>Na 868 MHz cienki kabel RG58 traci orientacyjnie 0,5 dB na metr, a gruby LMR-400 ok. 0,13 dB na metr. Antena 5,8 dBi na 10 metrach RG58 daje w praktyce mniej niż goła antena 2 dBi przykręcona do płytki. Najlepiej umieścić elektronikę w szczelnej obudowie tuż przy antenie.</p>
+<a class="btn ghost" href="#kalkulator">Policz swoją instalację w kalkulatorze</a>
+</div>
+<div>
+<h3 style="font-size:20px;margin-bottom:14px">Przykład: 22 dBm, antena 5,8 dBi, 2 m RG58</h3>
+<div class="chain" id="erpChain"></div>
+<p class="note">Zielony pasek: zapas do limitu 27 dBm ERP.</p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Jak wybrać antenę do repeatera</h2>
+<div class="grid3" style="margin-top:20px">
+<div class="card"><h3 style="margin-top:0">Pasmo 868 MHz</h3><p>Antena musi być strojona na 868 MHz. Antena na 915 MHz lub „uniwersalna” dla LoRa traci kilka decybeli na niedopasowaniu, więcej niż daje różnica w zysku.</p></div>
+<div class="card"><h3 style="margin-top:0">Wysokość przed zyskiem</h3><p>Podniesienie anteny o kilka metrów ponad okoliczne dachy daje zwykle więcej niż zamiana 5 dBi na 8 dBi. Najpierw miejsce, potem antena.</p></div>
+<div class="card"><h3 style="margin-top:0">Kierunkowa tylko do łącza</h3><p>Anteny kierunkowe (np. Yagi) mają duży zysk w jedną stronę. Nadają się do stałego łącza między dwoma masztami, a nie do repeatera, który ma obsługiwać okolicę.</p></div>
+</div>
+<p class="note" style="margin-top:24px">Więcej o zysku anteny po angielsku: <a href="https://news.rakwireless.com/antenna-gain-explained-what-dbi-actually-means-for-your-iot-network/" target="_blank" rel="noopener">Antenna gain explained – RAKwireless News Hub</a>.</p>
 </div></section>
 </div>
 
@@ -732,7 +853,7 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
 <div><a class="logo" href="#start">MeshCore <b>Łódzkie</b></a><p class="mut" style="max-width:46ch;margin-top:12px">Otwarta sieć radiowa MeshCore tworzona przez pasjonatów w województwie łódzkim i okolicach.</p><p class="mut">meshcore.lodz@proton.me</p><p><a href="https://discord.gg/6vG25tHQq" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/meshcorelodzkiepomoc" target="_blank" rel="noopener">Facebook</a></p></div>
 <div><h3>Sieć</h3><ul><li><a href="#meshcore">Czym jest MeshCore</a></li><li><a href="#zasieg">Zasięg sieci</a></li><li><a href="https://analyzer.marwoj.net/lcj#/map" target="_blank" rel="noopener">Mapa na żywo</a></li></ul></div>
 <div><h3>Jak zacząć?</h3><ul><li><a href="#podstawy">Podstawy</a></li><li><a href="#sprzet">Wybór sprzętu</a></li><li><a href="#konfiguracja">Konfiguracja nadajnika</a></li></ul></div>
-<div><h3>Baza wiedzy</h3><ul><li><a href="#teoria">Teoria i normy</a></li><li><a href="#poradniki">Poradniki</a></li><li><a href="#kalkulator">Kalkulator SNR i baterii</a></li><li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener">GitHub MeshCore</a></li></ul></div>
+<div><h3>Baza wiedzy</h3><ul><li><a href="#teoria">Teoria i normy</a></li><li><a href="#anteny">Zysk anteny i dBi</a></li><li><a href="#poradniki">Poradniki</a></li><li><a href="#kalkulator">Kalkulator SNR i baterii</a></li><li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener">GitHub MeshCore</a></li></ul></div>
 </div>
 <div class="fbot"><span>EU 869.618 MHz · SF8 · 62.5 kHz · CR8</span></div>
 </footer>
@@ -849,6 +970,7 @@ $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');i
 $('q').addEventListener('input',renderRows);$('moreBtn').onclick=()=>{showAll=true;renderRows()};
 
 // sprzęt
+const IMG=['heltec-v3','heltec-t114','rak4631','t1000e','t-deck','xiao-nrf52840'];
 const DEV=[['Heltec WiFi LoRa 32 V3','ESP32-S3','Tania i popularna płytka z ekranem OLED. Dobra na start i na repeater z zasilaniem sieciowym.',['Companion','Repeater (sieć)'],0],
 ['Heltec Mesh Node T114','nRF52840','Bardzo niski pobór prądu, opcjonalny ekran. Świetna na repeater solarny i kieszonkowy companion.',['Companion','Repeater solarny'],1],
 ['RAK WisBlock 4631','nRF52840','Modułowy system z płytkami bazowymi, obudowami i złączami IPEX. Standard dla trwałych instalacji.',['Repeater solarny','Room server'],2],
@@ -862,7 +984,7 @@ const DEVSVG=[
 '<rect x="56" y="16" width="108" height="98" rx="16" fill="#e6eef0" fill-opacity=".9"/><rect x="66" y="26" width="88" height="78" rx="10" fill="#cfd9dc"/><circle cx="110" cy="64" r="10" fill="#5c7880"/><rect x="100" y="8" width="20" height="12" rx="4" fill="#93a7ad"/>',
 '<rect x="40" y="14" width="140" height="104" rx="10" fill="#172327" stroke="#5c7880" stroke-width="2"/><rect x="54" y="24" width="112" height="44" rx="3" fill="#0b1113"/><rect x="60" y="32" width="60" height="6" rx="3" fill="#5ec8e5"/><rect x="60" y="44" width="80" height="6" rx="3" fill="#93a7ad"/><g fill="#24343a">'+Array.from({length:20},(_,i)=>`<rect x="${54+(i%10)*11}" y="${76+Math.floor(i/10)*14}" width="9" height="10" rx="2"/>`).join('')+'</g>',
 '<rect x="50" y="34" width="54" height="62" rx="6" fill="#14262a" stroke="#5c7880" stroke-width="2"/><rect x="64" y="50" width="26" height="26" rx="2" fill="#24343a"/><rect x="116" y="34" width="54" height="62" rx="6" fill="#14262a" stroke="#ff5a4e" stroke-width="2"/><rect x="128" y="48" width="30" height="30" rx="3" fill="#24343a"/><path d="M104 65h12" stroke="#93a7ad" stroke-width="3"/><path d="M160 34V10" stroke="#93a7ad" stroke-width="3"/>'];
-$('devs').innerHTML=DEV.map(d=>`<div class="dev"><div class="pic"><svg viewBox="0 0 220 130" aria-hidden="true">${DEVSVG[d[4]]}</svg></div><div class="bd"><h3>${d[0]}</h3><ul><li>Układ: <b style="color:var(--ink)">${d[1]}</b> + SX1262</li><li>${d[2]}</li></ul><div class="chips">${d[3].map(c=>`<span>${c}</span>`).join('')}</div></div></div>`).join('');
+$('devs').innerHTML=DEV.map(d=>`<div class="dev"><div class="pic"><svg viewBox="0 0 220 130" aria-hidden="true">${DEVSVG[d[4]]}</svg><img src="img/${IMG[d[4]]}.jpg" alt="${d[0]}" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></div><div class="bd"><h3>${d[0]}</h3><ul><li>Układ: <b style="color:var(--ink)">${d[1]}</b> + SX1262</li><li>${d[2]}</li></ul><div class="chips">${d[3].map(c=>`<span>${c}</span>`).join('')}</div></div></div>`).join('');
 
 // teoria LoRa
 const SNRL={7:-7.5,8:-10,9:-12.5,10:-15,11:-17.5,12:-20};
@@ -872,6 +994,12 @@ const sens=(sf,bwk)=>-174+10*Math.log10(bwk*1e3)+6+SNRL[sf];
 $('sfBars').innerHTML=t.map(([sf,v])=>`<div class="br"><span class="t">SF${sf}${sf===8?' (nasza sieć)':''}</span><span class="b"><i style="width:${(v/m*100).toFixed(1)}%;${sf===8?'':'background:#5c7880'}"></i></span><span class="v">${v<1000?fmt(v)+' ms':fmt(v/1000,1)+' s'}</span></div>`).join('');
 $('sfTab').innerHTML=[7,8,9,10,11,12].map(sf=>`<tr${sf===8?' style="color:var(--acc)"':''}><td>SF${sf}</td><td>${fmt(sens(sf,62.5),1)} dBm</td><td>${fmt(SNRL[sf],1)} dB</td></tr>`).join('')}
 {let d='';for(let i=0;i<=380;i+=2){const seg=i%95/95,ph=2*Math.PI*(3+seg*9)*(i%95)/95;d+=(i?'L':'M')+(20+i)+' '+(110-60*Math.sin(ph)).toFixed(1)}$('chirp').setAttribute('d',d)}
+
+// anteny
+$('dbBars').innerHTML=[3,6,9,12].map(d=>{const m=10**(d/20);return `<div class="br"><span class="t">+${d} dB</span><span class="b"><i style="width:${(m/4*100).toFixed(1)}%"></i></span><span class="v">× ${fmt(m,1)}</span></div>`}).join('');
+{const P=22,G=5.8,L=1,E=P+G-L,R=E-2.15,M=30,w=v=>(v/M*100).toFixed(2)+'%';
+const rows=[['Moc nadajnika',0,P,'#5c7880',fmt(P,1)+' dBm'],['+ zysk anteny',P,G,'#ff5a4e','+'+fmt(G,1)+' dB'],['− straty kabla (2 m)',P+G-L,L,'#93a7ad','−'+fmt(L,1)+' dB'],['EIRP',0,E,'#ff5a4e',fmt(E,1)+' dBm'],['ERP',0,R,'#f2c14e',fmt(R,1)+' dBm'],['Zapas do limitu 27 dBm',R,27-R,'#5fd39a',fmt(27-R,1)+' dB']];
+$('erpChain').innerHTML=rows.map(r=>`<div class="ch2"><span>${r[0]}</span><span class="b"><i style="left:${w(r[1])};width:${w(r[2])};background:${r[3]}"></i></span><span class="v">${r[4]}</span></div>`).join('')}
 
 // kalkulator łącza
 const num=id=>parseFloat($(id).value)||0;
@@ -913,7 +1041,7 @@ $$('[data-view]').forEach(v=>v.classList.toggle('on',v.dataset.view===h));
 $$('.nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));
 $$('.dd').forEach(d=>d.querySelector('button').classList.toggle('cur',!!d.querySelector('a.cur')));
 $('nav').classList.remove('open');document.activeElement?.blur?.();window.scrollTo(0,0);
-const t={start:'MeshCore Łódź – sieć MeshCore w województwie łódzkim',meshcore:'Czym jest MeshCore',zasieg:'Zasięg sieci',podstawy:'Podstawy',sprzet:'Wybór sprzętu',konfiguracja:'Konfiguracja nadajnika',baza:'Baza wiedzy',teoria:'Teoria i normy',poradniki:'Poradniki',kalkulator:'Kalkulator SNR i baterii','o-nas':'O nas',kontakt:'Kontakt'}[h];
+const t={start:'MeshCore Łódź – sieć MeshCore w województwie łódzkim',meshcore:'Czym jest MeshCore',zasieg:'Zasięg sieci',podstawy:'Podstawy',sprzet:'Wybór sprzętu',konfiguracja:'Konfiguracja nadajnika',baza:'Baza wiedzy',teoria:'Teoria i normy',anteny:'Zysk anteny: co oznacza dBi',poradniki:'Poradniki',kalkulator:'Kalkulator SNR i baterii','o-nas':'O nas',kontakt:'Kontakt'}[h];
 document.title=h==='start'?t:t+' · MeshCore Łódź';if(h==='zasieg'){vb=[...ext];requestAnimationFrame(()=>{setVB();drawCov()})}}
 addEventListener('hashchange',route);
 
