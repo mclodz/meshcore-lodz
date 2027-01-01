@@ -74,6 +74,7 @@ header .wrap{display:flex;align-items:center;gap:20px;height:66px}
 <div class="dd"><button type="button">Baza wiedzy</button><div class="menu">
 <a href="#baza">Wszystkie materiały</a>
 <a href="#teoria">Teoria i normy<small>LoRa, budżet łącza, przepisy</small></a>
+<a href="#sf8">SF8 czy SF6?<small>Dlaczego sieć pracuje na SF8</small></a>
 <a href="#anteny">Zysk anteny i dBi<small>Jak wybrać antenę do repeatera</small></a>
 <a href="#poradniki">Poradniki krok po kroku</a>
 <a href="#kalkulator">Kalkulator SNR i baterii</a></div></div>
@@ -511,6 +512,7 @@ advert</div>
 </div></section>
 <section class="sec"><div class="wrap grid3">
 <a class="card" href="#teoria"><h3 style="margin-top:0">Teoria i normy</h3><p>Modulacja LoRa, spreading factor i czas nadawania, budżet łącza, strefa Fresnela, limity mocy i czasu nadawania w pasmie 868 MHz.</p><span class="go">Czytaj →</span></a>
+<a class="card" href="#sf8"><h3 style="margin-top:0">SF8 czy SF6?</h3><p>Dlaczego sieć regionalna pracuje na SF8: zasięg, zgodność z resztą kraju i realne obciążenie eteru.</p><span class="go">Czytaj →</span></a>
 <a class="card" href="#anteny"><h3 style="margin-top:0">Zysk anteny i dBi</h3><p>Co naprawdę oznacza zysk anteny, dlaczego więcej dBi nie zawsze pomaga i jak policzyć ERP.</p><span class="go">Czytaj →</span></a>
 <a class="card" href="#poradniki"><h3 style="margin-top:0">Poradniki krok po kroku</h3><p>Wgranie firmware, pierwszy repeater, zdalne zarządzanie, repeater solarny i sprawdzanie zasięgu w terenie.</p><span class="go">Czytaj →</span></a>
 <a class="card" href="#kalkulator"><h3 style="margin-top:0">Kalkulator SNR i baterii</h3><p>Policz zapas łącza i spodziewany SNR, czas nadawania pakietu oraz czas pracy repeatera na akumulatorze i panelu.</p><span class="go">Otwórz →</span></a>
@@ -676,6 +678,106 @@ ERP  = EIRP − 2,15</div>
 </div></section>
 </div>
 
+<!-- ================= SF8 ================= -->
+<style>
+.verdict{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.verdict div{background:var(--s1);padding:22px}
+.verdict b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Inter Tight",sans-serif;color:var(--acc)}
+.verdict span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="view" data-view="sf8">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Baza wiedzy</div><h1>SF8 czy SF6? Dlaczego nasza sieć pracuje na SF8</h1><p class="lead">SF6 nadaje szybciej, to prawda. Ale w sieci, która ma połączyć całe województwo, liczy się przede wszystkim to, czy wiadomość w ogóle dotrze. Tu SF8 wygrywa: daje wyraźnie większy zasięg, a jego wolniejsze nadawanie nie jest dla naszej sieci żadnym ograniczeniem.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true">
+<path d="M0 200h420" stroke="#24343a"/>
+<circle cx="210" cy="120" r="96" fill="#ff5a4e" fill-opacity=".12" stroke="#ff5a4e"/>
+<circle cx="210" cy="120" r="54" fill="#5c7880" fill-opacity=".18" stroke="#93a7ad" stroke-dasharray="4 4"/>
+<path d="M210 200V120" stroke="#93a7ad" stroke-width="4"/><circle cx="210" cy="118" r="6" fill="#ff5a4e"/>
+<g font-family="Inter Tight,sans-serif" font-weight="700" font-size="15"><text x="300" y="40" fill="#ff5a4e">SF8</text><text x="228" y="160" fill="#93a7ad">SF6</text></g>
+</svg>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="verdict">
+<div><b>+5 dB</b><span>lepsza czułość odbiornika na SF8</span></div>
+<div><b>× 1,8</b><span>dłuższe łącze w wolnej przestrzeni</span></div>
+<div><b>× 3,2</b><span>większy obszar pokryty przez jeden repeater</span></div>
+<div><b id="sf8Nodes">–</b><span>węzłów w regionie już pracuje na SF8</span></div>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap split">
+<div class="prose">
+<h2 style="color:var(--ink)">Zasięg: 5 dB, które robią różnicę</h2>
+<p>Odbiornik LoRa potrafi odebrać sygnał leżący poniżej poziomu szumu. Próg wynosi ok. <strong>−10 dB SNR dla SF8</strong> i tylko <strong>−5 dB dla SF6</strong>. Przy tej samej mocy, antenie i szerokości pasma SF8 słyszy więc sygnał pięć decybeli słabszy.</p>
+<p>W wolnej przestrzeni 5 dB to łącze dłuższe o ok. 78%, a obszar obsługiwany przez jeden repeater większy ponad trzykrotnie. W terenie zabudowanym różnica jest mniejsza, ale kierunek zawsze ten sam: na SF8 dochodzą łącza, które na SF6 się urywają.</p>
+<p>W płaskim województwie, gdzie repeatery stoją w odległości kilkunastu kilometrów od siebie, to właśnie te słabe, dalekie łącza spinają sieć w całość. Przejście na SF6 rozerwałoby część z nich.</p>
+</div>
+<figure class="fig">
+<svg viewBox="-50 -30 620 360" role="img" aria-label="Dwa repeatery w odległości, przy której łączą się na SF8, a na SF6 już nie">
+<rect x="-50" y="-30" width="620" height="360" fill="#0d171a"/>
+<circle cx="130" cy="150" r="170" fill="#ff5a4e" fill-opacity=".08" stroke="#ff5a4e" stroke-opacity=".6"/>
+<circle cx="130" cy="150" r="96" fill="#93a7ad" fill-opacity=".08" stroke="#93a7ad" stroke-dasharray="5 5"/>
+<circle cx="390" cy="150" r="170" fill="#ff5a4e" fill-opacity=".08" stroke="#ff5a4e" stroke-opacity=".6"/>
+<circle cx="390" cy="150" r="96" fill="#93a7ad" fill-opacity=".08" stroke="#93a7ad" stroke-dasharray="5 5"/>
+<path d="M130 150H390" stroke="#ff5a4e" stroke-width="2.4" class="flow"/>
+<g fill="#ff5a4e"><circle cx="130" cy="150" r="8"/><circle cx="390" cy="150" r="8"/></g>
+<g font-family="Inter,sans-serif" font-size="14" text-anchor="middle"><text x="260" y="128" fill="#ff5a4e" stroke="#0d171a" stroke-width="4" paint-order="stroke">łącze na SF8</text><text x="260" y="-8" fill="#c4d2d6">na SF6 zasięgi (przerywane) się nie stykają</text><text x="130" y="184" fill="#93a7ad">repeater A</text><text x="390" y="184" fill="#93a7ad">repeater B</text></g>
+</svg>
+<figcaption>Przerywane koła: zasięg na SF6. Pełne: na SF8. Ta sama moc, ta sama antena.</figcaption>
+</figure>
+</div></section>
+
+<section class="sec"><div class="wrap split" style="align-items:start">
+<div class="prose">
+<h2 style="color:var(--ink)">„Ale SF6 jest szybsze”</h2>
+<p>Jest. Wiadomość 60 bajtów trwa na SF6 ok. <strong id="toa6">–</strong>, a na SF8 ok. <strong id="toa8">–</strong>. Krótsze nadawanie oznacza mniej kolizji i mniejsze zużycie prądu. To prawdziwa zaleta, ale ma znaczenie dopiero wtedy, gdy eter jest zatłoczony.</p>
+<p>Nasz nie jest. Według danych z analizatora najbardziej obciążony repeater w regionie przekazał w ostatniej dobie <strong id="busyRel">–</strong> pakietów. Na SF8 zajmuje to eter przez ok. <strong id="busyDuty">–</strong> czasu, przy dopuszczalnym limicie 10%. Zapas jest kilkukrotny.</p>
+<p>Krótsze łącza na SF6 oznaczają też więcej przeskoków, a każdy przeskok to kolejne nadanie tej samej wiadomości. Część przewagi szybkości SF6 ginie więc po drodze.</p>
+</div>
+<div>
+<h3 style="font-size:20px;margin-bottom:14px">Czas nadania wiadomości 60 B (62,5 kHz, CR8)</h3>
+<div class="bars" id="sfCmp"></div>
+<h3 style="font-size:20px;margin:28px 0 14px">Zajętość eteru przez najbardziej obciążony repeater</h3>
+<div class="bars" id="dutyBar"></div>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap split">
+<figure class="fig">
+<svg viewBox="0 0 520 260" role="img" aria-label="Sieć podzielona na dwie wyspy: węzły SF6 i SF8 nie słyszą się nawzajem">
+<rect width="520" height="260" fill="#0d171a"/>
+<g stroke="#ff5a4e" stroke-width="1.6" opacity=".8" fill="none"><path d="M60 80 140 50 200 110 130 170 60 80M140 50 130 170"/></g>
+<g stroke="#5ec8e5" stroke-width="1.6" opacity=".8" fill="none"><path d="M330 70 420 60 460 140 380 190 330 70M420 60 380 190"/></g>
+<g fill="#ff5a4e"><circle cx="60" cy="80" r="8"/><circle cx="140" cy="50" r="8"/><circle cx="200" cy="110" r="8"/><circle cx="130" cy="170" r="8"/></g>
+<g fill="#5ec8e5"><circle cx="330" cy="70" r="8"/><circle cx="420" cy="60" r="8"/><circle cx="460" cy="140" r="8"/><circle cx="380" cy="190" r="8"/></g>
+<path d="M200 110 330 70" stroke="#93a7ad" stroke-dasharray="4 6"/><text x="265" y="104" font-family="Inter,sans-serif" font-size="22" fill="#93a7ad" text-anchor="middle">✕</text>
+<g font-family="Inter,sans-serif" font-size="14" text-anchor="middle"><text x="130" y="230" fill="#ff5a4e">węzły na SF8</text><text x="395" y="230" fill="#5ec8e5">węzły na SF6</text></g>
+</svg>
+<figcaption>Radia ustawione na różne SF nie odbierają swoich pakietów. Mieszanie ustawień dzieli sieć na osobne wyspy.</figcaption>
+</figure>
+<div class="prose">
+<h2 style="color:var(--ink)">Jedna sieć, jedno ustawienie</h2>
+<p>Radio na SF6 i radio na SF8 nie słyszą się nawzajem, nawet stojąc obok siebie. Nie ma tu trybu mieszanego: każdy węzeł, który zmieni ustawienie, wypada z sieci dla wszystkich pozostałych.</p>
+<p>W województwie łódzkim działa dziś <strong class="sf8n">–</strong> węzłów, a profil 869.618 MHz, SF8, 62,5 kHz, CR8 jest wspólny dla sieci w całej Polsce. Dzięki temu łączymy się z sąsiednimi regionami i każdy nowy użytkownik od razu słyszy resztę kraju.</p>
+<p>Zmiana na SF6 oznaczałaby przekonfigurowanie każdego repeatera w regionie, także tych na masztach i dachach, oraz odcięcie się od sieci w innych województwach. Za cenę zysku, którego przy obecnym ruchu nie widać.</p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Werdykt</h2>
+<p class="lead">Dla sieci regionalnej, która ma łączyć miasta oddalone o dziesiątki kilometrów, <strong style="color:var(--ink)">SF8 jest właściwym wyborem</strong>: daje większy zasięg, trzyma sieć w jednym kawałku, jest zgodne z resztą kraju i ma duży zapas przepustowości.</p>
+<div class="grid3">
+<div class="card"><h3 style="margin-top:0">Zasięg</h3><p>5 dB lepszej czułości to dłuższe łącza, mniej przeskoków i mniej miejsc bez zasięgu.</p></div>
+<div class="card"><h3 style="margin-top:0">Zgodność</h3><p>Wspólny profil z całą Polską. Żadnego dzielenia sieci na wyspy.</p></div>
+<div class="card"><h3 style="margin-top:0">Przepustowość</h3><p>Nawet najbardziej obciążony repeater wykorzystuje tylko niewielką część dozwolonego czasu nadawania.</p></div>
+</div>
+<div class="callout" style="margin-top:24px"><b>Kiedy SF6 miałoby sens?</b> W małej, gęstej sieci o krótkich łączach i bardzo dużym ruchu, np. na jednym wydarzeniu, gdzie wszyscy są w zasięgu kilkuset metrów. Wszystkie radia musiałyby wtedy pracować na SF6. To inny przypadek niż sieć regionalna.</div>
+<p style="margin-top:24px"><a class="btn ghost" href="#teoria">Więcej o LoRa w Teorii i normach</a> <a class="btn ghost" href="#kalkulator" style="margin-left:8px">Porównaj SF w kalkulatorze</a></p>
+</div></section>
+</div>
+
 <!-- ================= PORADNIKI ================= -->
 <style>
 details.tut{background:var(--s1);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
@@ -753,7 +855,7 @@ details.tut .in{padding:0 24px 22px 80px;color:var(--txt)}
 <label>Zysk anteny odbiorczej [dBi]<input class="inp" id="grx" type="number" value="2" step="0.5"></label>
 <label>Straty kabla odbiorczego [dB]<input class="inp" id="lrx" type="number" value="0" step="0.1"></label>
 <label>Straty terenu [dB]<input class="inp" id="lter" type="number" value="15" step="1"></label>
-<label>Spreading factor<select id="sf"><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<label>Spreading factor<select id="sf"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
 <label>Szerokość pasma<select id="bw"><option value="62.5" selected>62.5 kHz</option><option value="125">125 kHz</option><option value="250">250 kHz</option></select></label>
 <label>Wielkość pakietu [B]<input class="inp" id="pl" type="number" value="60" min="1" max="255"></label>
 </div>
@@ -853,7 +955,7 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
 <div><a class="logo" href="#start">MeshCore <b>Łódzkie</b></a><p class="mut" style="max-width:46ch;margin-top:12px">Otwarta sieć radiowa MeshCore tworzona przez pasjonatów w województwie łódzkim i okolicach.</p><p class="mut">meshcore.lodz@proton.me</p><p><a href="https://discord.gg/6vG25tHQq" target="_blank" rel="noopener">Discord</a> · <a href="https://www.facebook.com/groups/meshcorelodzkiepomoc" target="_blank" rel="noopener">Facebook</a></p></div>
 <div><h3>Sieć</h3><ul><li><a href="#meshcore">Czym jest MeshCore</a></li><li><a href="#zasieg">Zasięg sieci</a></li><li><a href="https://analyzer.marwoj.net/lcj#/map" target="_blank" rel="noopener">Mapa na żywo</a></li></ul></div>
 <div><h3>Jak zacząć?</h3><ul><li><a href="#podstawy">Podstawy</a></li><li><a href="#sprzet">Wybór sprzętu</a></li><li><a href="#konfiguracja">Konfiguracja nadajnika</a></li></ul></div>
-<div><h3>Baza wiedzy</h3><ul><li><a href="#teoria">Teoria i normy</a></li><li><a href="#anteny">Zysk anteny i dBi</a></li><li><a href="#poradniki">Poradniki</a></li><li><a href="#kalkulator">Kalkulator SNR i baterii</a></li><li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener">GitHub MeshCore</a></li></ul></div>
+<div><h3>Baza wiedzy</h3><ul><li><a href="#teoria">Teoria i normy</a></li><li><a href="#sf8">SF8 czy SF6?</a></li><li><a href="#anteny">Zysk anteny i dBi</a></li><li><a href="#poradniki">Poradniki</a></li><li><a href="#kalkulator">Kalkulator SNR i baterii</a></li><li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener">GitHub MeshCore</a></li></ul></div>
 </div>
 <div class="fbot"><span>EU 869.618 MHz · SF8 · 62.5 kHz · CR8</span></div>
 </footer>
@@ -987,7 +1089,7 @@ const DEVSVG=[
 $('devs').innerHTML=DEV.map(d=>`<div class="dev"><div class="pic"><svg viewBox="0 0 220 130" aria-hidden="true">${DEVSVG[d[4]]}</svg><img src="img/${IMG[d[4]]}.jpg" alt="${d[0]}" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></div><div class="bd"><h3>${d[0]}</h3><ul><li>Układ: <b style="color:var(--ink)">${d[1]}</b> + SX1262</li><li>${d[2]}</li></ul><div class="chips">${d[3].map(c=>`<span>${c}</span>`).join('')}</div></div></div>`).join('');
 
 // teoria LoRa
-const SNRL={7:-7.5,8:-10,9:-12.5,10:-15,11:-17.5,12:-20};
+const SNRL={6:-5,7:-7.5,8:-10,9:-12.5,10:-15,11:-17.5,12:-20};
 function toa(sf,bwk,pl,cr=4){const ts=2**sf/(bwk*1e3),de=ts>0.016?1:0,n=8+Math.max(Math.ceil((8*pl-4*sf+28+16)/(4*(sf-2*de)))*(cr+4),0);return (12.25+n)*ts*1e3}
 const sens=(sf,bwk)=>-174+10*Math.log10(bwk*1e3)+6+SNRL[sf];
 {const t=[7,8,9,10,11,12].map(sf=>[sf,toa(sf,62.5,60)]),m=t[5][1];
@@ -1000,6 +1102,14 @@ $('dbBars').innerHTML=[3,6,9,12].map(d=>{const m=10**(d/20);return `<div class="
 {const P=22,G=5.8,L=1,E=P+G-L,R=E-2.15,M=30,w=v=>(v/M*100).toFixed(2)+'%';
 const rows=[['Moc nadajnika',0,P,'#5c7880',fmt(P,1)+' dBm'],['+ zysk anteny',P,G,'#ff5a4e','+'+fmt(G,1)+' dB'],['− straty kabla (2 m)',P+G-L,L,'#93a7ad','−'+fmt(L,1)+' dB'],['EIRP',0,E,'#ff5a4e',fmt(E,1)+' dBm'],['ERP',0,R,'#f2c14e',fmt(R,1)+' dBm'],['Zapas do limitu 27 dBm',R,27-R,'#5fd39a',fmt(27-R,1)+' dB']];
 $('erpChain').innerHTML=rows.map(r=>`<div class="ch2"><span>${r[0]}</span><span class="b"><i style="left:${w(r[1])};width:${w(r[2])};background:${r[3]}"></i></span><span class="v">${r[4]}</span></div>`).join('')}
+
+// SF8 vs SF6
+setAll('#sf8Nodes,.sf8n',N.length);
+{const t6=toa(6,62.5,60),t8=toa(8,62.5,60);$('toa6').textContent=fmt(t6)+' ms';$('toa8').textContent=fmt(t8)+' ms';
+$('sfCmp').innerHTML=[['SF6',t6,'#5c7880'],['SF8 (nasza sieć)',t8,'var(--acc)']].map(r=>`<div class="br"><span class="t">${r[0]}</span><span class="b"><i style="width:${(r[1]/t8*100).toFixed(1)}%;background:${r[2]}"></i></span><span class="v">${fmt(r[1])} ms</span></div>`).join('');
+const mx=Math.max(0,...N.filter(n=>n.r!=='C').map(n=>n.rel||0)),du=mx/24*t8/1000/3600*100;
+$('busyRel').textContent=fmt(mx);$('busyDuty').textContent=fmt(du,1)+'%';
+$('dutyBar').innerHTML=`<div class="br"><span class="t">Najbardziej obciążony repeater</span><span class="b"><i style="width:${Math.min(100,du/10*100).toFixed(1)}%;background:var(--ok)"></i></span><span class="v">${fmt(du,1)}%</span></div><div class="br"><span class="t">Limit w podpaśmie</span><span class="b"><i style="width:100%;background:#5c7880"></i></span><span class="v">10%</span></div>`}
 
 // kalkulator łącza
 const num=id=>parseFloat($(id).value)||0;
@@ -1041,7 +1151,7 @@ $$('[data-view]').forEach(v=>v.classList.toggle('on',v.dataset.view===h));
 $$('.nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));
 $$('.dd').forEach(d=>d.querySelector('button').classList.toggle('cur',!!d.querySelector('a.cur')));
 $('nav').classList.remove('open');document.activeElement?.blur?.();window.scrollTo(0,0);
-const t={start:'MeshCore Łódź – sieć MeshCore w województwie łódzkim',meshcore:'Czym jest MeshCore',zasieg:'Zasięg sieci',podstawy:'Podstawy',sprzet:'Wybór sprzętu',konfiguracja:'Konfiguracja nadajnika',baza:'Baza wiedzy',teoria:'Teoria i normy',anteny:'Zysk anteny: co oznacza dBi',poradniki:'Poradniki',kalkulator:'Kalkulator SNR i baterii','o-nas':'O nas',kontakt:'Kontakt'}[h];
+const t={start:'MeshCore Łódź – sieć MeshCore w województwie łódzkim',meshcore:'Czym jest MeshCore',zasieg:'Zasięg sieci',podstawy:'Podstawy',sprzet:'Wybór sprzętu',konfiguracja:'Konfiguracja nadajnika',baza:'Baza wiedzy',teoria:'Teoria i normy',anteny:'Zysk anteny: co oznacza dBi',sf8:'SF8 czy SF6? Dlaczego sieć pracuje na SF8',poradniki:'Poradniki',kalkulator:'Kalkulator SNR i baterii','o-nas':'O nas',kontakt:'Kontakt'}[h];
 document.title=h==='start'?t:t+' · MeshCore Łódź';if(h==='zasieg'){vb=[...ext];requestAnimationFrame(()=>{setVB();drawCov()})}}
 addEventListener('hashchange',route);
 
